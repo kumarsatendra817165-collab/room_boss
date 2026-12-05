@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <title>ROOM BOSS | Smart Room Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+
+<section id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+        <div class="login-logo">RB</div>
+
+        <h1>ROOM BOSS</h1>
+        <p class="login-subtitle">Smart Room Management System</p>
+
+        <form id="otpForm">
+            <label for="loginMethod">Login Method</label>
+
+            <select id="loginMethod">
+                <option value="mobile">Mobile Number</option>
+                <option value="email">Email Address</option>
+            </select>
+
+            <label for="loginContact">Mobile / Email</label>
+            <input
+                type="text"
+                id="loginContact"
+                placeholder="Enter mobile number or email"
+                required
+            >
+
+            <button type="submit" id="sendOtpBtn" class="btn-primary">
+                Send Demo OTP
+            </button>
+        </form>
+
+        <form id="otpArea" class="hidden">
+            <label for="otpInput">Enter OTP</label>
+            <input
+                type="text"
+                id="otpInput"
+                placeholder="6-digit OTP"
+                maxlength="6"
+                inputmode="numeric"
+            >
+
+            <button type="submit" class="btn-primary">
+                Verify & Login
+            </button>
+        </form>
+
+        <p id="loginMessage" class="login-message"></p>
+
+        <div class="login-footer">
+            Secure Room Management Experience
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div id="app" class="app-layout hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">RB</div>
+
+            <div>
+                <h2>ROOM BOSS</h2>
+                <small>Smart Manager</small>
+            </div>
+
+            <button id="closeSidebar" class="icon-btn mobile-only"
+                    type="button" aria-label="Close sidebar">
+                ✕
+            </button>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav id="mainNav" class="nav">
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="inventory">
+                <span>▤</span> Inventory
+            </button>
+
+            <button class="nav-btn" data-page="expenses">
+                <span>₹</span> Expenses
+            </button>
+
+            <button class="nav-btn" data-page="receipts">
+                <span>▧</span> Billing & Receipts
+            </button>
+
+            <button class="nav-btn" data-page="members">
+                <span>♙</span> Members
+            </button>
+
+            <button class="nav-btn" data-page="shopping">
+                <span>🛒</span> Shopping List
+            </button>
+
+            <div class="sidebar-label">MANAGEMENT</div>
+
+            <button class="nav-btn" data-page="reports">
+                <span>▥</span> Analytics & Reports
+            </button>
+
+            <button class="nav-btn" data-page="activity">
+                <span>◷</span> Activity History
+            </button>
+
+            <button class="nav-btn" data-page="settings">
+                <span>⚙</span> Settings & Backup
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">S</div>
+
+                <div class="user-info">
+                    <strong>Satendra Kumar</strong>
+                    <small>Room Admin</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ⇥ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="openSidebar" class="icon-btn mobile-only"
+                        type="button" aria-label="Open sidebar">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="currentDate">Welcome to ROOM BOSS</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button id="themeToggle" class="icon-btn"
+                        type="button" title="Toggle theme">
+                    ◐
+                </button>
+
+                <button id="notificationBtn" class="icon-btn"
+                        type="button" title="Notifications">
+                    ♧
+                    <span id="notificationCount" class="notification-dot">0</span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="user-avatar">S</div>
+                    <div>
+                        <strong id="loggedInUser">Satendra</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- GLOBAL MESSAGE -->
+
+        <div id="messageBox" class="message hidden"></div>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">ROOM MANAGEMENT</span>
+                    <h2>Welcome Back, Satendra!</h2>
+                    <p>Manage your room, expenses and inventory in one place.</p>
+                </div>
+
+                <div class="welcome-icon">🏠</div>
+            </div>
+
+
+            <!-- QUICK STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon teal">▤</div>
+                    <div>
+                        <p>Total Inventory</p>
+                        <h2 id="totalItems">0</h2>
+                        <small>Items in stock</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Room Members</p>
+                        <h2 id="totalMembers">0</h2>
+                        <small>Active members</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">₹</div>
+                    <div>
+                        <p>Total Expenses</p>
+                        <h2 id="totalExpenses">₹0</h2>
+                        <small>All recorded expenses</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠</div>
+                    <div>
+                        <p>Low Stock</p>
+                        <h2 id="lowStockCount">0</h2>
+                        <small>Items need attention</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Frequently used operations</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+
+                <button data-goto="inventory" class="quick-action">
+                    <span>＋</span>
+                    <strong>Add Inventory</strong>
+                </button>
+
+                <button data-goto="expenses" class="quick-action">
+                    <span>₹</span>
+                    <strong>Add Expense</strong>
+                </button>
+
+                <button data-goto="receipts" class="quick-action">
+                    <span>▧</span>
+                    <strong>Create Bill</strong>
+                </button>
+
+                <button data-goto="shopping" class="quick-action">
+                    <span>🛒</span>
+                    <strong>Shopping List</strong>
+                </button>
+
+            </div>
+
+
+            <!-- DASHBOARD CHARTS -->
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Expense Overview</h3>
+                            <p>Monthly expense trend</p>
+                        </div>
+
+                        <select id="expenseChartPeriod">
+                            <option value="6">Last 6 Months</option>
+                            <option value="12">Last 12 Months</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Expense Categories</h3>
+                            <p>Category-wise spending</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT EXPENSES + LOW STOCK -->
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Recent Expenses</h3>
+                            <p>Latest room transactions</p>
+                        </div>
+
+                        <button data-goto="expenses" class="text-btn">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div id="recentExpenses" class="data-list">
+                        <p>No recent expenses.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Low Stock Alerts</h3>
+                            <p>Items that need restocking</p>
+                        </div>
+
+                        <button data-goto="inventory" class="text-btn">
+                            Inventory →
+                        </button>
+                    </div>
+
+                    <div id="dashboardLowStock" class="data-list">
+                        <p>No low stock items.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INVENTORY ================= -->
+
+        <section id="inventory" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Inventory Management</h2>
+                    <p>Manage room stock and product availability.</p>
+                </div>
+
+                <button id="exportInventoryBtn" class="btn-secondary">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel form-panel">
+
+                    <div class="panel-header">
+                        <h3 id="inventoryFormTitle">Add New Item</h3>
+                    </div>
+
+                    <form id="inventoryForm">
+
+                        <input type="hidden" id="itemEditId">
+
+                        <label for="itemName">Item Name</label>
+                        <input id="itemName" type="text"
+                               placeholder="e.g. Rice" required>
+
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory">
+                            <option value="Grocery">Grocery</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Personal Care">Personal Care</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="itemQty">Quantity</label>
+                                <input id="itemQty" type="number"
+                                       min="0" step="0.01" required>
+                            </div>
+
+                            <div>
+                                <label for="itemUnit">Unit</label>
+                                <select id="itemUnit">
+                                    <option value="KG">KG</option>
+                                    <option value="Gram">Gram</option>
+                                    <option value="Litre">Litre</option>
+                                    <option value="Piece">Piece</option>
+                                    <option value="Packet">Packet</option>
+                                    <option value="Box">Box</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label for="itemMinStock">Minimum Stock Alert</label>
+                        <input id="itemMinStock" type="number"
+                               min="0" value="2" required>
+
+                        <button id="inventorySubmitBtn" type="submit"
+                                class="btn-primary">
+                            Add Item
+                        </button>
+
+                        <button id="cancelInventoryEdit" type="button"
+                                class="btn-secondary hidden">
+                            Cancel Edit
+                        </button>
+
+                    </form>
+                </div>
+
+
+                <div class="panel table-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Inventory Records</h3>
+                            <p>All available room items</p>
+                        </div>
+
+                        <input id="inventorySearch" type="search"
+                               placeholder="Search inventory...">
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Quantity</th>
+                                    <th>Min Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inventoryTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EXPENSES ================= -->
+
+        <section id="expenses" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Expense Management</h2>
+                    <p>Track every room expense and payment.</p>
+                </div>
+
+                <button id="exportExpensesBtn" class="btn-secondary">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="panel form-panel">
+
+                <div class="panel-header">
+                    <h3>Add New Expense</h3>
+                </div>
+
+                <form id="expenseForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="expenseTitle">Expense Title</label>
+                            <input id="expenseTitle" type="text"
+                                   placeholder="e.g. Monthly Grocery" required>
+                        </div>
+
+                        <div>
+                            <label for="expenseCategory">Category</label>
+                            <select id="expenseCategory">
+                                <option value="Grocery">Grocery</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Electricity">Electricity</option>
+                                <option value="Internet">Internet</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="expenseAmount">Amount</label>
+                            <input id="expenseAmount" type="number"
+                                   min="0.01" step="0.01"
+                                   placeholder="Enter amount" required>
+                        </div>
+
+                        <div>
+                            <label for="expenseMember">Paid By</label>
+                            <select id="expenseMember"></select>
+                        </div>
+
+                        <div>
+                            <label for="expenseMethod">Payment Method</label>
+                            <select id="expenseMethod">
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Card">Card</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="expenseDate">Date</label>
+                            <input id="expenseDate" type="date" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Save Expense
+                    </button>
+
+                </form>
+            </div>
+
+
+            <div class="panel table-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Expense History</h3>
+                        <p>All recorded transactions</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Member</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="expenseTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECEIPTS ================= -->
+
+        <section id="receipts" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Smart Billing Center</h2>
+                    <p>Create, manage and print professional bills.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Create New Receipt</h3>
+                        <p>Build a multi-item invoice.</p>
+                    </div>
+                </div>
+
+                <form id="receiptForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="receiptDate">Billing Date</label>
+                            <input id="receiptDate" type="date" required>
+                        </div>
+
+                        <div>
+                            <label for="receiptMember">Room Member</label>
+                            <select id="receiptMember"></select>
+                        </div>
+
+                        <div>
+                            <label for="receiptMethod">Payment Method</label>
+                            <select id="receiptMethod">
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Card">Card</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="receipt-items-heading">
+                        <h3>Bill Items</h3>
+
+                        <button id="addReceiptItem" type="button"
+                                class="btn-secondary">
+                            + Add Item
+                        </button>
+                    </div>
+
+
+                    <div class="table-wrapper">
+                        <table class="receipt-builder-table">
+                            <thead>
+                                <tr>
+                                    <th>Inventory</th>
+                                    <th>Item Name</th>
+                                    <th>Qty</th>
+                                    <th>Unit</th>
+                                    <th>Rate</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="receiptItemsBody"></tbody>
+                        </table>
+                    </div>
+
+
+                    <div class="receipt-total-box">
+                        <span>Grand Total</span>
+                        <strong id="receiptGrandTotal">₹0.00</strong>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="saveReceiptBtn" type="submit"
+                                class="btn-primary">
+                            Save Receipt
+                        </button>
+
+                        <button id="cancelReceiptEdit" type="button"
+                                class="btn-secondary hidden">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Receipt History</h3>
+                        <p>Previous billing records</p>
+                    </div>
+
+                    <input id="receiptSearch" type="search"
+                           placeholder="Search receipt...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Receipt No.</th>
+                                <th>Items</th>
+                                <th>Member</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="receiptTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MEMBERS ================= -->
+
+        <section id="members" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Room Members</h2>
+                    <p>Manage your room members and roles.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+
+                <h3>Add New Member</h3>
+
+                <form id="memberForm">
+
+                    <label for="memberName">Member Name</label>
+                    <input id="memberName" type="text"
+                           placeholder="Enter member name" required>
+
+                    <label for="memberRole">Member Role</label>
+                    <select id="memberRole">
+                        <option value="Member">Member</option>
+                        <option value="Room Admin">Room Admin</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+
+                    <button type="submit" class="btn-primary">
+                        Add Member
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Member Directory</h3>
+                </div>
+
+                <div id="membersList" class="members-grid"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SHOPPING ================= -->
+
+        <section id="shopping" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Smart Shopping List</h2>
+                    <p>Keep track of items that need to be purchased.</p>
+                </div>
+
+                <button id="lowStockShoppingBtn" class="btn-secondary">
+                    + Add Low Stock Items
+                </button>
+            </div>
+
+            <div class="panel form-panel">
+
+                <h3>Add Shopping Item</h3>
+
+                <form id="shoppingForm">
+
+                    <label for="shoppingName">Item Name</label>
+                    <input id="shoppingName" type="text"
+                           placeholder="Enter item name" required>
+
+                    <label for="shoppingQty">Quantity</label>
+                    <input id="shoppingQty" type="text"
+                           placeholder="e.g. 2 KG" required>
+
+                    <button type="submit" class="btn-primary">
+                        Add to Shopping List
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Shopping Tasks</h3>
+                </div>
+
+                <div id="shoppingList" class="shopping-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reports" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Analytics & Reports</h2>
+                    <p>Understand your room's financial performance.</p>
+                </div>
+
+                <button id="exportReportBtn" class="btn-secondary">
+                    ↓ Export Report
+                </button>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon teal">₹</div>
+                    <div>
+                        <p>Total Spending</p>
+                        <h2 id="reportTotal">₹0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▦</div>
+                    <div>
+                        <p>This Month</p>
+                        <h2 id="reportMonthly">₹0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">∑</div>
+                    <div>
+                        <p>Average Expense</p>
+                        <h2 id="reportAverage">₹0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">#</div>
+                    <div>
+                        <p>Total Transactions</p>
+                        <h2 id="reportCount">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <h3>Member-wise Expenses</h3>
+                    <div id="memberReport" class="data-list"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Category-wise Expenses</h3>
+                    <div id="categoryReport" class="data-list"></div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Financial Analytics</h3>
+                </div>
+
+                <div class="chart-container large-chart">
+                    <canvas id="reportChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACTIVITY HISTORY ================= -->
+
+        <section id="activity" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Activity History</h2>
+                    <p>Recent changes and transactions in ROOM BOSS.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div id="activityList" class="activity-list">
+                    <p>No activity available.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settings" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Settings & Backup</h2>
+                    <p>Customize and protect your room management data.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+
+                <h3>General Settings</h3>
+
+                <form id="settingsForm">
+
+                    <label for="settingRoomName">Room Name</label>
+                    <input id="settingRoomName" type="text"
+                           placeholder="ROOM BOSS">
+
+                    <label for="settingFounder">Founder Name</label>
+                    <input id="settingFounder" type="text"
+                           value="Satendra Kumar">
+
+                    <label for="settingCurrency">Currency</label>
+                    <select id="settingCurrency">
+                        <option value="₹">Indian Rupee (₹)</option>
+                        <option value="$">US Dollar ($)</option>
+                        <option value="€">Euro (€)</option>
+                        <option value="£">British Pound (£)</option>
+                    </select>
+
+                    <button type="submit" class="btn-primary">
+                        Save Settings
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Appearance</h3>
+
+                <p>Switch between light and dark appearance.</p>
+
+                <button id="settingsThemeToggle" class="btn-secondary">
+                    Toggle Theme
+                </button>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Data Backup & Restore</h3>
+
+                <p>Download a copy of your room data or restore an existing backup.</p>
+
+                <div class="backup-actions">
+
+                    <button id="backupBtn" class="btn-primary">
+                        ↓ Download Full Backup
+                    </button>
+
+                    <button id="exportInventoryBtn" class="btn-secondary">
+                        Export Inventory CSV
+                    </button>
+
+                    <label class="file-label">
+                        ↑ Restore Backup
+                        <input id="restoreFile" type="file"
+                               accept=".json,application/json">
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel danger-panel">
+
+                <h3>Data Management</h3>
+
+                <p>Reset all application data. This action cannot be undone.</p>
+
+                <button id="resetDataBtn" class="btn-danger">
+                    Reset Application Data
+                </button>
+
+            </div>
+
+            <div class="about-card">
+                <h3>ROOM BOSS</h3>
+                <p>Smart Room Management System</p>
+                <p>Founder: Satendra Kumar</p>
+                <small>Version 2.0 – Advanced Edition</small>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+            <p>© <span id="footerYear">2026</span> ROOM BOSS</p>
+            <p>Designed for Smart Room Management</p>
+            <p>Founder: Satendra Kumar</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= NOTIFICATION PANEL ================= -->
+
+<div id="notificationPanel" class="notification-panel hidden">
+
+    <div class="panel-header">
+        <h3>Notifications</h3>
+        <button id="closeNotifications" type="button">✕</button>
+    </div>
+
+    <div id="notificationList">
+        <p>No notifications.</p>
+    </div>
+
+</div>
+
+
+<!-- ================= RECEIPT MODAL ================= -->
+
+<div id="receiptModal" class="modal hidden">
+
+    <div class="modal-content receipt-preview">
+
+        <div class="modal-header">
+            <h3>Receipt Preview</h3>
+
+            <button id="closeReceipt" type="button"
+                    class="icon-btn">✕</button>
+        </div>
+
+        <div id="receiptContent"></div>
+
+        <div class="modal-actions">
+
+            <button id="printReceiptBtn" type="button"
+                    class="btn-primary">
+                Print / Save PDF
+            </button>
+
+            <button id="closeReceiptBottom" type="button"
+                    class="btn-secondary">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
